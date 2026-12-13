@@ -1,6 +1,6 @@
 [package]
 name = "wayfreeze"
-description = "Freeze the screen of a Wayland desktop while a command runs"
+description.workspace = true
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
