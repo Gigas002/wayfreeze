@@ -782,7 +782,7 @@ dependencies = [
 
 [[package]]
 name = "wayfreeze"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "clap",
  "waycapture-kwin",
@@ -792,7 +792,7 @@ dependencies = [
 
 [[package]]
 name = "wayfreeze-app"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "thiserror",
  "waycapture-kwin",
@@ -802,7 +802,7 @@ dependencies = [
 
 [[package]]
 name = "wayfreeze-wayland"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "smithay-client-toolkit",
  "thiserror",
