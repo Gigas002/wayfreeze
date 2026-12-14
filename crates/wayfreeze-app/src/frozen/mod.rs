@@ -3,7 +3,7 @@
 use std::ffi::OsStr;
 use std::process::{Command, ExitStatus};
 
-use waycapture_wayland::{CapturedBuffer, Output, WayshotConnection};
+use waycapture_wayland::{CaptureConnection, CapturedBuffer, Output};
 use wayfreeze_wayland::{Freeze, freeze};
 
 use crate::Error;
@@ -23,7 +23,7 @@ enum Held {
     /// larger by far).
     Buffers {
         buffers: Vec<(Output, CapturedBuffer)>,
-        _conn: Box<WayshotConnection>,
+        _conn: Box<CaptureConnection>,
     },
     /// KWin's images, uploaded: the `Freeze` holds them; how many outputs.
     #[cfg(feature = "kwin")]
@@ -32,7 +32,7 @@ enum Held {
 
 /// `output` in a buffer: a dmabuf when the connection has a device and the compositor
 /// offers a dmabuf format, else shm.
-fn capture(conn: &WayshotConnection, output: &Output) -> Result<CapturedBuffer, Error> {
+fn capture(conn: &CaptureConnection, output: &Output) -> Result<CapturedBuffer, Error> {
     #[cfg(feature = "dmabuf")]
     match conn.capture_output_buffer_dmabuf(output, false) {
         Ok(buffer) => return Ok(buffer),
@@ -53,7 +53,7 @@ impl Frozen {
     ///
     /// The Wayland error when neither capture works.
     pub fn connect() -> Result<Self, Error> {
-        match WayshotConnection::new() {
+        match CaptureConnection::new() {
             Ok(conn) => Self::freeze(conn),
             #[cfg(feature = "kwin")]
             Err(waycapture_wayland::Error::ProtocolNotFound(name)) => {
@@ -110,7 +110,7 @@ impl Frozen {
 
     /// Freezes every output of `conn`'s compositor with its own capture, without the cursor.
     pub fn freeze(
-        #[cfg_attr(not(feature = "dmabuf"), allow(unused_mut))] mut conn: WayshotConnection,
+        #[cfg_attr(not(feature = "dmabuf"), allow(unused_mut))] mut conn: CaptureConnection,
     ) -> Result<Self, Error> {
         #[cfg(feature = "dmabuf")]
         conn.use_compositor_dmabuf()?;

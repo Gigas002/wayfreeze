@@ -10,7 +10,7 @@ use smithay_client_toolkit::{
     },
 };
 use waycapture_wayland::shm::{Image, Pool, upload_format};
-use waycapture_wayland::{CapturedBuffer, Output, WayshotConnection, output::core_transform_to_wl};
+use waycapture_wayland::{CaptureConnection, CapturedBuffer, Output, output::core_transform_to_wl};
 use wayland_client::globals::{GlobalList, registry_queue_init};
 use wayland_client::protocol::{wl_buffer::WlBuffer, wl_output};
 use wayland_client::{Connection, EventQueue};
@@ -41,7 +41,7 @@ struct Shown<'a> {
 /// Shows each output's buffer over it, on the overlay layer, and waits until every one is
 /// configured and committed. `capture` is the connection the buffers were captured on.
 pub fn freeze(
-    capture: &WayshotConnection,
+    capture: &CaptureConnection,
     buffers: &[(Output, CapturedBuffer)],
 ) -> Result<Freeze, Error> {
     let shown = buffers

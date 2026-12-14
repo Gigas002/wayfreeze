@@ -12,15 +12,15 @@ homepage = "https://waycrate.github.io"
 description = "Freezes the screen of a Wayland compositor while a command runs."
 keywords = ["screenshot", "wayland", "wlroots", "wayshot"]
 repository = "https://github.com/gigas002/wayfreeze"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 
 [workspace.dependencies]
-waycapture-kwin = { version = "0.1.1", git = "https://github.com/gigas002/waycapture", branch = "master" }
-waycapture-wayland = { version = "0.1.1", git = "https://github.com/gigas002/waycapture", branch = "master", default-features = false }
-wayfreeze-app = { version = "0.1.2", path = "./crates/wayfreeze-app", default-features = false }
-wayfreeze-wayland = { version = "0.1.2", path = "./crates/wayfreeze-wayland" }
-clap = { version = "4.6", features = ["derive"] }
+waycapture-kwin = { version = "0.2.0", git = "https://github.com/gigas002/waycapture", branch = "master" }
+waycapture-wayland = { version = "0.2.0", git = "https://github.com/gigas002/waycapture", branch = "master", default-features = false }
+wayfreeze-app = { version = "0.2.0", path = "./crates/wayfreeze-app", default-features = false }
+wayfreeze-wayland = { version = "0.2.0", path = "./crates/wayfreeze-wayland" }
+clap = { version = "4", features = ["derive"] }
 smithay-client-toolkit = { version = "0.21", default-features = false }
 thiserror = "2"
 wayland-client = "0.31"
