@@ -9,7 +9,7 @@ use waycapture_wayland::testing::{self, ONE, Sway};
 
 /// The color at the middle of the first output, as a fresh capture sees it.
 fn middle(sway: &Sway) -> Vec<u8> {
-    let conn = sway.wayshot();
+    let conn = sway.capture();
     let pixels = conn
         .screenshot_single_output(&conn.get_all_outputs()[0], false)
         .expect("capture")
