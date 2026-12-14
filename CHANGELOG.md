@@ -15,6 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On waycapture 0.2, whose API names no consumer (`CaptureConnection`, …). Live tests run
   when `WAYCAPTURE_LIVE_TESTS=1` (was `WAYSHOT_LIVE_TESTS` or `WAYSIP_LIVE_TESTS`).
 
+## [0.1.2] - 2026-12-13
+
+### Fixed
+
+- wayfreeze: a rotated output freezes upright again with dmabuf capture (the default): it
+  takes waycapture 0.1.1, whose dmabuf buffers carry the transform the capture frame
+  reports, not the output's.
+
 ## [0.1.1] - 2026-12-13
 
 ### Fixed
