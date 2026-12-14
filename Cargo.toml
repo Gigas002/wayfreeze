@@ -20,7 +20,7 @@ waycapture-kwin = { version = "0.1.0", git = "https://github.com/gigas002/waycap
 waycapture-wayland = { version = "0.1.0", git = "https://github.com/gigas002/waycapture", branch = "master", default-features = false }
 wayfreeze-app = { version = "0.1.1", path = "./crates/wayfreeze-app", default-features = false }
 wayfreeze-wayland = { version = "0.1.1", path = "./crates/wayfreeze-wayland" }
-clap = { version = "4.6", features = ["derive"] }
+clap = { version = "4", features = ["derive"] }
 smithay-client-toolkit = { version = "0.21", default-features = false }
 thiserror = "2"
 wayland-client = "0.31"
